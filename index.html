@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Project Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- WELCOME PAGE -->
+
+<section id="welcomePage" class="welcome-page">
+
+    <header class="welcome-header">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BriefReady</span>
+        </div>
+
+        <nav class="welcome-navigation">
+            <button class="nav-link" data-page="dashboard">⌂ Dashboard</button>
+            <button class="nav-link" data-page="new-analysis">ϟ New Analysis</button>
+            <button class="nav-link" data-page="project-brief">▤ Project Brief</button>
+            <button class="nav-link" data-page="history">◷ History</button>
+            <button class="nav-link" data-page="about-us">♟ About Us</button>
+        </nav>
+
+        <div class="auth-buttons">
+            <button id="loginBtn" class="login-button">Login</button>
+            <button id="signupBtn" class="signup-button">Sign Up</button>
+        </div>
+
+    </header>
+
+    <div class="welcome-hero">
+
+        <div class="hero-content">
+            <p class="hero-label">WELCOME TO</p>
+
+            <h1>Brief<span>Ready</span></h1>
+
+            <div class="hero-underline"></div>
+
+            <h2>From vague ideas to clear project briefs.</h2>
+
+            <p class="hero-description">
+                Transform client requests into structured requirements.
+            </p>
+
+            <button id="getStartedBtn" class="get-started-button">
+                Get Started <span>→</span>
+            </button>
+        </div>
+
+        <div class="hero-illustration">
+
+            <div class="orbit"></div>
+
+            <div class="lightbulb">💡</div>
+
+            <div class="project-paper">
+                <h2>Project Brief</h2>
+                <p>☑ ━━━━━━━━━</p>
+                <p>☑ ━━━━━━━</p>
+                <p>☑ ━━━━━━━━━</p>
+            </div>
+
+            <div class="laptop">
+                <div class="laptop-screen">
+                    <span>B</span>
+                </div>
+                <div class="laptop-base"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="welcome-features">
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <span>▤</span>
+                <div>
+                    <h3>Client Request</h3>
+                    <p>Understand the idea</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <span>☷</span>
+                <div>
+                    <h3>Smart Analysis</h3>
+                    <p>Find gaps and questions</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <span>▣</span>
+                <div>
+                    <h3>Clear Brief</h3>
+                    <p>Organised project scope</p>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <span>↓</span>
+                <div>
+                    <h3>Export</h3>
+                    <p>Share project details</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="app-layout" hidden>
+
+    <nav class="top-navigation">
+    <div class="brand">
+        <div class="brand-icon">B</div>
+        <span>BriefReady</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-link active" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="new-analysis">New Analysis</button>
+        <button class="nav-link" data-page="project-brief">Project Brief</button>
+        <button class="nav-link" data-page="history">History</button>
+        <button class="nav-link" data-page="about-us">About Us</button>
+    </div>
+</nav>
+    <main class="main-content">
+
+        <header class="topbar">
+           <div>
+                <p class="breadcrumb">Workspace / <span id="breadcrumbPage">Dashboard</span></p>
+                <h2 id="pageHeading">Dashboard</h2>
+            </div>
+            <button class="header-button" id="headerNewAnalysis">+ New Analysis</button>
+        </header>
+
+        <section class="page active" id="dashboard">
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR PROJECT WORKSPACE</p>
+                    <h1>Turn ideas into <span>clear plans.</span></h1>
+                    <p>Understand client requirements before your project begins.</p>
+                </div>
+                <button class="primary-button" data-go="new-analysis">Start New Analysis →</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Analyses</p>
+                    <h2 id="totalAnalyses">0</h2>
+                    <small>Your completed analyses</small>
+                </div>
+                <div class="stat-card">
+                    <p>Projects Saved</p>
+                    <h2 id="savedProjects">0</h2>
+                    <small>Saved in this browser</small>
+                </div>
+                <div class="stat-card">
+                    <p>Pending Reviews</p>
+                    <h2 id="pendingReviews">0</h2>
+                    <small>Details to be confirmed</small>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Recent Projects</h3>
+                        <p>Your latest project analyses will appear here.</p>
+                    </div>
+                    <button class="text-button" data-go="history">View History →</button>
+                </div>
+                <div class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <h3>No projects yet</h3>
+                    <p>Submit your first client request to get started.</p>
+                    <button class="primary-button" data-go="new-analysis">Create First Analysis</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="new-analysis">
+            <div class="page-intro">
+                <p class="eyebrow">REQUIREMENT INTELLIGENCE</p>
+                <h1>New Project Analysis</h1>
+                <p>Submit a real client request to identify requirements and missing information.</p>
+            </div>
+
+            <div class="content-card form-card">
+                <label for="projectName">Project Name</label>
+                <input type="text" id="projectName" placeholder="Enter your project name">
+
+                <label for="projectRequest">Client Project Request</label>
+                <textarea id="projectRequest" placeholder="Paste the complete client request here..."></textarea>
+
+                <p class="helper-text">Your analysis will be based on the information you provide.</p>
+
+                <button class="primary-button" id="analyzeBtn">Analyse Requirements →</button>
+                <p id="analysisStatus" class="status-message"></p>
+            </div>
+        </section>
+
+        <!-- FUNCTIONAL PROJECT BRIEF PAGE -->
+        <section class="page" id="project-brief">
+
+            <div class="page-intro">
+                <p class="eyebrow">PROJECT DOCUMENTATION</p>
+                <h1>Project Brief</h1>
+                <p>Your structured project scope and pending decisions.</p>
+            </div>
+
+            <div id="briefEmptyState" class="content-card empty-state">
+                <div class="empty-icon">▤</div>
+                <h3>No project brief available</h3>
+                <p>Complete a project analysis to generate a structured brief.</p>
+                <button class="primary-button" data-go="new-analysis">Start Analysis</button>
+            </div>
+
+            <div id="briefContent" hidden>
+
+                <div class="content-card">
+                    <p class="eyebrow">PROJECT OVERVIEW</p>
+                    <h2 id="briefProjectName"></h2>
+                    <p id="briefOverview"></p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Confirmed Project Scope</h3>
+                    <ul id="briefConfirmed"></ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Unclear Requirements</h3>
+                    <ul id="briefUnclear"></ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Missing Decisions</h3>
+                    <ul id="briefMissing"></ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Deliverables Checklist</h3>
+                    <ul id="briefDeliverables"></ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Timeline & Budget</h3>
+                    <p><strong>Timeline:</strong> <span id="briefTimeline">To be confirmed</span></p>
+                    <p><strong>Budget:</strong> <span id="briefBudget">To be confirmed</span></p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Questions for the Client</h3>
+                    <ul id="briefQuestions"></ul>
+                </div>
+
+                <button class="primary-button" id="downloadBriefBtn">Download Project Brief</button>
+
+            </div>
+        </section>
+
+        <section class="page" id="history">
+            <div class="page-intro">
+                <p class="eyebrow">YOUR WORKSPACE</p>
+                <h1>Project History</h1>
+                <p>Access your previously saved project analyses.</p>
+            </div>
+            <div class="content-card">
+                <div class="card-heading"><h3>All Analyses</h3></div>
+                <div id="historyList" class="empty-state">
+                    <div class="empty-icon">◷</div>
+                    <h3>No analysis history</h3>
+                    <p>Your saved analyses will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="about-us">
+
+    <div class="page-intro">
+        <p class="eyebrow">ABOUT BRIEFREADY</p>
+        <h1>Making Project Requirements Clear</h1>
+        <p>Understand what BriefReady does and how it helps turn vague client requests into structured project briefs.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>What is BriefReady?</h3>
+        <p>BriefReady is a project requirement analysis tool that helps users understand client requests, identify unclear requirements, find missing information, and prepare structured project briefs.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Why BriefReady?</h3>
+        <p>Vague project requests can lead to misunderstandings and incomplete project planning. BriefReady helps organise the available information before project work begins.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Key Features</h3>
+        <ul>
+            <li>Client request analysis</li>
+            <li>Confirmed and unclear requirement identification</li>
+            <li>Missing information detection</li>
+            <li>Client clarification questions</li>
+            <li>Structured project brief generation</li>
+            <li>Project brief download</li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>How It Works</h3>
+        <p>Submit a client request → Analyse requirements → Review missing details → Generate a structured project brief.</p>
+    </div>
+
+</section>
+        <section class="page" id="analysis-results">
+            <div class="page-intro">
+                <p class="eyebrow">ANALYSIS REPORT</p>
+                <h1>Requirement Analysis Results</h1>
+                <p id="resultProjectName"></p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card confirmed">
+                    <h3>Confirmed Requirements</h3>
+                    <ul id="confirmedList"></ul>
+                </div>
+                <div class="result-card unclear">
+                    <h3>Unclear Requirements</h3>
+                    <ul id="unclearList"></ul>
+                </div>
+                <div class="result-card missing">
+                    <h3>Missing Information</h3>
+                    <ul id="missingList"></ul>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Questions for the Client</h3>
+                <ul id="questionsList"></ul>
+            </div>
+
+            <button class="primary-button" data-go="project-brief">View Project Brief →</button>
+            <button class="text-button" data-go="new-analysis">New Analysis</button>
+        </section>
+
+    </main>
+</div>
+
+<div id="signupModal" class="auth-modal" hidden>
+    <div class="auth-box">
+        <button type="button" id="closeSignup" class="close-auth">&times;</button>
+
+        <h2>Create Account</h2>
+        <p>Join BriefReady today</p>
+
+        <form id="signupForm">
+            <input type="text" id="signupName"
+                placeholder="Full Name" required>
+
+            <input type="email" id="signupEmail"
+                placeholder="Email Address" required>
+
+            <input type="password" id="signupPassword"
+                placeholder="Password" required minlength="6">
+
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm Password" required minlength="6">
+
+            <button type="submit">Sign Up</button>
+            <p id="signupMessage"></p>
+        </form>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="auth-modal" hidden>
+    <div class="auth-box">
+        <button type="button" id="closeLogin" class="close-auth">&times;</button>
+
+        <h2>Welcome Back!</h2>
+        <p>Login to your BriefReady account</p>
+
+        <form id="loginForm">
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+            <p id="loginMessage"></p>
+        </form>
+    </div>
+</div>
+
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
