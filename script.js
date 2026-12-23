@@ -63,6 +63,23 @@ document.querySelectorAll(".nav-link").forEach(button => {
 
         const pageId = button.dataset.page;
 
+        // Home button
+        if (pageId === "welcome") {
+            document.querySelector(".app-layout").hidden = true;
+            document.getElementById("welcomePage").hidden = false;
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.dataset.page === "welcome"
+                );
+            });
+
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        // Existing navigation
         document.getElementById("welcomePage").hidden = true;
         document.querySelector(".app-layout").hidden = false;
 
