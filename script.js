@@ -365,7 +365,7 @@ async function analyzeRequest() {
     status.textContent = "Please wait. Analysing your request...";
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/analyze", {
+        const response = await fetch(https://briefready-backend-4z7v.onrender.com/analyze", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
