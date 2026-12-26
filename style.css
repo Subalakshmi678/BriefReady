@@ -1368,3 +1368,175 @@ button {
     font-size: 14px;
 }
 
+/* =================================
+   BRIEFREADY AUTHENTICATION DESIGN
+================================= */
+
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(31, 12, 59, 0.72);
+    backdrop-filter: blur(7px);
+}
+
+.auth-modal[hidden] {
+    display: none !important;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px;
+    background: #ffffff;
+    border: 1px solid #eadcff;
+    border-radius: 24px;
+    position: relative;
+    box-shadow: 0 25px 70px rgba(43, 13, 82, 0.25);
+    animation: authAppear 0.25s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-auth {
+    position: absolute;
+    top: 17px;
+    right: 21px;
+    border: none;
+    background: transparent;
+    color: #80699d;
+    font-size: 29px;
+    cursor: pointer;
+}
+
+.close-auth:hover {
+    color: #7024d3;
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+    color: #32105b;
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    color: #806d96;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#loginForm,
+#signupForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#loginForm label,
+#signupForm label {
+    color: #43216b;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+#loginForm input,
+#signupForm input {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid #e5d9f2;
+    border-radius: 11px;
+    background: #fcfaff;
+    color: #32105b;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#loginForm input:focus,
+#signupForm input:focus {
+    border-color: #9639f5;
+    box-shadow: 0 0 0 3px rgba(150, 57, 245, 0.10);
+    background: #ffffff;
+}
+
+#loginForm button[type="submit"],
+#signupForm button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #9639f5, #6d18d9);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#loginForm button[type="submit"]:hover,
+#signupForm button[type="submit"]:hover {
+    background: linear-gradient(110deg, #7e25df, #5810bd);
+    transform: translateY(-2px);
+}
+
+.auth-message {
+    min-height: 18px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #806d96;
+    font-size: 13px;
+    margin-top: 24px;
+}
+
+.auth-switch button {
+    border: none;
+    background: transparent;
+    color: #7929ed;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.auth-switch button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .auth-box {
+        padding: 35px 23px;
+        border-radius: 18px;
+    }
+
+    .auth-heading h2 {
+        font-size: 25px;
+    }
+}
+
