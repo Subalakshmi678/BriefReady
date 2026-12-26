@@ -4,16 +4,16 @@ import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     signOut,
-    onAuthStateChanged
+    onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
 import {
     doc,
     setDoc,
     getDoc,
     collection,
     addDoc,
-    getDocs
+    getDocs,
+    updateDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 console.log("Firebase connected successfully!");
@@ -129,7 +129,61 @@ function displayAnalysis(analysis) {
     displayItems("confirmedList", analysis.confirmed);
     displayItems("unclearList", analysis.unclear);
     displayItems("missingList", analysis.missing);
-    displayItems("questionsList", analysis.questions);
+   // Display interactive client clarification questions
+const questionsList = document.getElementById("questionsList");
+questionsList.innerHTML = "";
+
+analysis.questions.forEach((question, index) => {
+    const li = document.createElement("li");
+
+    const questionText = document.createElement("p");
+   questionText.textContent = question.text;
+
+    const answerInput = document.createElement("textarea");
+    answerInput.placeholder = "Enter your answer here...";
+    answerInput.className = "client-answer";
+    answerInput.dataset.questionId = question.id;
+
+    li.append(questionText, answerInput);
+    questionsList.appendChild(li);
+});
+
+    // Display evidence-based analysis
+    const evidenceContainer = document.getElementById("evidenceList");
+    evidenceContainer.innerHTML = "";
+
+    if (!Array.isArray(analysis.evidence) || analysis.evidence.length === 0) {
+        evidenceContainer.textContent = "No evidence details available.";
+    } else {
+        analysis.evidence.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "evidence-item";
+
+            const evidence = document.createElement("p");
+            evidence.textContent = `Evidence: "${item.evidence}"`;
+
+            const status = document.createElement("p");
+            status.textContent = `Status: ${item.status}`;
+
+            const reason = document.createElement("p");
+            reason.textContent = `Reason: ${item.reason}`;
+
+            card.append(evidence, status, reason);
+            evidenceContainer.appendChild(card);
+        });
+    }
+
+    // Display functional requirements
+    displayItems(
+        "functionalRequirementsList",
+        analysis.functional_requirements
+    );
+
+    // Display non-functional requirements
+    displayItems(
+        "nonFunctionalRequirementsList",
+        analysis.non_functional_requirements
+    );
 }
 // DISPLAY PROJECT BRIEF
 function displayProjectBrief(project) {
@@ -146,7 +200,45 @@ document.getElementById("briefContent").hidden = false;
     displayItems("briefUnclear", project.analysis.unclear);
     displayItems("briefMissing", project.analysis.missing);
     displayItems("briefQuestions", project.analysis.questions);
+// Display functional requirements
+displayItems(
+    "briefFunctionalRequirements",
+    project.analysis.functional_requirements
+);
 
+// Display non-functional requirements
+displayItems(
+    "briefNonFunctionalRequirements",
+    project.analysis.non_functional_requirements
+);
+// Display evidence-based analysis in Project Brief
+const briefEvidenceContainer = document.getElementById("briefEvidence");
+
+briefEvidenceContainer.innerHTML = "";
+
+if (
+    !Array.isArray(project.analysis.evidence) ||
+    project.analysis.evidence.length === 0
+) {
+    briefEvidenceContainer.textContent = "No evidence details available.";
+} else {
+    project.analysis.evidence.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "evidence-item";
+
+        const evidence = document.createElement("p");
+        evidence.textContent = `Evidence: "${item.evidence}"`;
+
+        const status = document.createElement("p");
+        status.textContent = `Status: ${item.status}`;
+
+        const reason = document.createElement("p");
+        reason.textContent = `Reason: ${item.reason}`;
+
+        card.append(evidence, status, reason);
+        briefEvidenceContainer.appendChild(card);
+    });
+}
     const deliverablesList = document.getElementById("briefDeliverables");
 
 deliverablesList.innerHTML = "";
@@ -157,11 +249,32 @@ project.analysis.confirmed.forEach(item => {
     deliverablesList.appendChild(li);
 });
 
-    document.getElementById("briefTimeline").textContent =
-        "To be confirmed";
+        // Display confirmed project timeline
+    const timelineDecision = project.analysis.confirmed.find(
+        item => item.startsWith("Client decision:") &&
+                item.toLowerCase().includes("day")
+    );
 
-    document.getElementById("briefBudget").textContent =
-        "To be confirmed";
+    document.getElementById("briefTimeline").textContent =
+        timelineDecision
+            ? timelineDecision.replace("Client decision: ", "")
+            : "To be confirmed";
+
+    // Budget will be updated separately
+    // Display confirmed project budget
+const budgetDecision = project.analysis.confirmed.find(
+    item => item.startsWith("Client decision:") &&
+            (item.toLowerCase().includes("budget") ||
+             item.includes("₹") ||
+             item.includes("$") ||
+             item.toLowerCase().includes("rupees"))
+);
+
+document.getElementById("briefBudget").textContent =
+    budgetDecision
+        ? budgetDecision.replace("Client decision: ", "")
+        : "To be confirmed";
+    
 }
 // DOWNLOAD PROJECT BRIEF
 
@@ -191,9 +304,23 @@ document.getElementById("downloadBriefBtn")
         }
 
         const projectName = getText("briefProjectName");
+        const generatedDate = new Date().toLocaleDateString("en-IN");
 
         const sections = [
+            ["Generated Date", `<p>${generatedDate}</p>`],
             ["Project Overview", `<p>${getText("briefOverview")}</p>`],
+            ["Functional Requirements", `<ul>${getListItems("briefFunctionalRequirements")}</ul>`],
+            ["Non-Functional Requirements", `<ul>${getListItems("briefNonFunctionalRequirements")}</ul>`],
+            ["Evidence-Based Requirement Analysis", `
+    ${[...document.getElementById("briefEvidence").querySelectorAll(".evidence-item")]
+        .map(item =>
+            "<div>" +
+            "<p><strong>Evidence:</strong> " + escapeHTML(item.children[0].textContent) + "</p>" +
+            "<p><strong>Status:</strong> " + escapeHTML(item.children[1].textContent) + "</p>" +
+            "<p><strong>Reason:</strong> " + escapeHTML(item.children[2].textContent) + "</p>" +
+            "</div>"
+        ).join("")}
+`],
             ["Confirmed Project Scope", `<ul>${getListItems("briefConfirmed")}</ul>`],
             ["Unclear Requirements", `<ul>${getListItems("briefUnclear")}</ul>`],
             ["Missing Decisions", `<ul>${getListItems("briefMissing")}</ul>`],
@@ -382,7 +509,7 @@ async function analyzeRequest() {
     status.textContent = "Please wait. Analysing your request...";
 
     try {
-        const response = await fetch("https://briefready-backend-4z7v.onrender.com/analyze", {
+        const response = await fetch("http://127.0.0.1:5000/analyze", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -414,6 +541,7 @@ const newProject = {
     analysis: analysis,
     submittedAt: new Date().toLocaleString()
 };
+currentClarificationProject = newProject;
 
 // Save project under the logged-in user's UID
 
@@ -455,6 +583,7 @@ document.getElementById("analyzeBtn")
     .addEventListener("click", analyzeRequest);
 
 let currentUserProjects = [];
+let currentClarificationProject = null;
 // =====================================
 // DASHBOARD
 // =====================================
@@ -531,8 +660,21 @@ document.getElementById("getStartedBtn")
     });
 
 // Open Signup Modal
-document.getElementById("signupBtn").addEventListener("click", () => {
+// Open Login Modal using Sign in button
+document.getElementById("signInBtn").addEventListener("click", () => {
+    document.getElementById("loginModal").hidden = false;
+});
+
+// Switch from Login to Signup
+document.getElementById("showSignup").addEventListener("click", () => {
+    document.getElementById("loginModal").hidden = true;
     document.getElementById("signupModal").hidden = false;
+});
+
+// Switch from Signup to Login
+document.getElementById("showLogin").addEventListener("click", () => {
+    document.getElementById("signupModal").hidden = true;
+    document.getElementById("loginModal").hidden = false;
 });
 
 // Close Signup Modal
@@ -540,24 +682,19 @@ document.getElementById("closeSignup").addEventListener("click", () => {
     document.getElementById("signupModal").hidden = true;
 });
 
-// Close when clicking outside the form
+// Close Login Modal
+document.getElementById("closeLogin").addEventListener("click", () => {
+    document.getElementById("loginModal").hidden = true;
+});
+
+// Close Signup Modal when clicking outside
 document.getElementById("signupModal").addEventListener("click", (event) => {
     if (event.target.id === "signupModal") {
         event.target.hidden = true;
     }
 });
 
-// Open Login Modal
-document.getElementById("loginBtn").addEventListener("click", () => {
-    document.getElementById("loginModal").hidden = false;
-});
-
-// Close Login Modal
-document.getElementById("closeLogin").addEventListener("click", () => {
-    document.getElementById("loginModal").hidden = true;
-});
-
-// Close when clicking outside the form
+// Close Login Modal when clicking outside
 document.getElementById("loginModal").addEventListener("click", (event) => {
     if (event.target.id === "loginModal") {
         event.target.hidden = true;
@@ -577,7 +714,6 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
 
         message.textContent = "Login successful!";
         message.style.color = "green";
-
         document.getElementById("loginModal").hidden = true;
         document.getElementById("welcomePage").hidden = true;
         document.querySelector(".app-layout").hidden = false;
@@ -585,9 +721,10 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
         showPage("dashboard");
 
     } catch (error) {
-        message.textContent = "Login failed: " + error.message;
-        message.style.color = "red";
-    }
+    console.error("Signup Error:", error);
+    message.textContent = error.code + " - " + error.message;
+    message.style.color = "red";
+}
 });
 
 // Create Logout Button
@@ -656,39 +793,39 @@ async function loadUserProjects(user) {
 }
 
 // Check Firebase Login Session
-onAuthStateChanged(auth, async (user) => {
 
+// Check Firebase Login Session
+onAuthStateChanged(auth, async (user) => {
     const welcomePage = document.getElementById("welcomePage");
     const appLayout = document.querySelector(".app-layout");
-    const logoutButton = document.getElementById("logoutBtn");
 
-   if (user) {
-    welcomePage.hidden = true;
-    appLayout.hidden = false;
+    if (user) {
+        welcomePage.hidden = true;
+        appLayout.hidden = false;
+        logoutButton.style.display = "block";
 
-    logoutButton.style.display = "block";
+        await loadUserProjects(user);
+        showPage("dashboard");
 
-    await loadUserProjects(user);
+    } else {
+        logoutButton.style.display = "none";
 
-    showPage("dashboard");
+        currentUserProjects = [];
+        currentClarificationProject = null;
 
-} else {
-    welcomePage.hidden = false;
-    appLayout.hidden = true;
+        updateDashboard();
+        displayHistory();
 
-    logoutButton.style.display = "none";
-
-    currentUserProjects = [];
-    updateDashboard();
-    displayHistory();
-}
+        // Guest mode visibility is not changed here.
+    }
 });
+
 
 document.getElementById("signupForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
     const password = document.getElementById("signupPassword").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
     const message = document.getElementById("signupMessage");
@@ -701,8 +838,11 @@ document.getElementById("signupForm").addEventListener("submit", async (event) =
 
     try {
         const userCredential = await createUserWithEmailAndPassword(
-            auth, email, password
+            auth,
+            email,
+            password
         );
+        console.log("ACCOUNT CREATED SUCCESSFULLY");
 
         await setDoc(doc(db, "users", userCredential.user.uid), {
             name: name,
@@ -714,11 +854,104 @@ document.getElementById("signupForm").addEventListener("submit", async (event) =
         message.style.color = "green";
 
         document.getElementById("signupForm").reset();
-        document.getElementById("signupModal").hidden = true;
 
     } catch (error) {
         message.textContent = error.message;
         message.style.color = "red";
     }
 });
+// SUBMIT CLIENT CLARIFICATION ANSWERS
+// SUBMIT CLIENT CLARIFICATION ANSWERS
+document.getElementById("submitAnswersBtn")
+    .addEventListener("click", async function () {
 
+        const answerInputs = document.querySelectorAll(".client-answer");
+
+        const answers = [];
+
+        answerInputs.forEach((input) => {
+    answers.push({
+        questionId: input.dataset.questionId,
+        answer: input.value.trim()
+    });
+});
+
+        const hasAnswers = answers.some(item => item.answer !== "");
+
+        if (!hasAnswers) {
+            alert("Please enter at least one answer.");
+            return;
+        }
+
+        const button = document.getElementById("submitAnswersBtn");
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        try {
+            const response = await fetch("http://127.0.0.1:5000/clarify", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+    answers: answers,
+    project_request: currentClarificationProject.request,
+    analysis: currentClarificationProject.analysis
+})
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Submission failed.");
+            }
+
+            console.log("Backend Response:", result);
+            // Update current project with clarified analysis
+currentClarificationProject.analysis = result.analysis;
+// Save updated analysis in Firebase Firestore
+const user = auth.currentUser;
+
+if (user && currentClarificationProject.firestoreId) {
+    const projectRef = doc(
+        db,
+        "users",
+        user.uid,
+        "projects",
+        currentClarificationProject.firestoreId
+    );
+
+    await updateDoc(projectRef, {
+        analysis: result.analysis
+    });
+}
+
+// Refresh analysis results
+displayAnalysis(result.analysis);
+
+// Refresh Project Brief
+displayProjectBrief(currentClarificationProject);
+
+// Update saved project in current session
+const projectIndex = currentUserProjects.findIndex(
+    project => project.id === currentClarificationProject.id
+);
+
+if (projectIndex !== -1) {
+    currentUserProjects[projectIndex].analysis = result.analysis;
+}
+
+// Show success message
+alert("Project requirements updated successfully!");
+
+            alert("Client answers submitted successfully!");
+
+        } catch (error) {
+            alert("Error: " + error.message);
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Submit Answers";
+        }
+    });
