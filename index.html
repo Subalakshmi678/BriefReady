@@ -26,10 +26,9 @@
             <button class="nav-link" data-page="about-us">♟ About Us</button>
         </nav>
 
-        <div class="auth-buttons">
-            <button id="loginBtn" class="login-button">Login</button>
-            <button id="signupBtn" class="signup-button">Sign Up</button>
-        </div>
+       <div class="auth-buttons">
+    <button id="signInBtn" class="signup-button">Sign in</button>
+</div>
 
     </header>
 
@@ -261,7 +260,19 @@
                     <p><strong>Timeline:</strong> <span id="briefTimeline">To be confirmed</span></p>
                     <p><strong>Budget:</strong> <span id="briefBudget">To be confirmed</span></p>
                 </div>
+<div class="content-card">
+    <h3>Functional Requirements</h3>
+    <ul id="briefFunctionalRequirements"></ul>
+</div>
 
+<div class="content-card">
+    <h3>Non-Functional Requirements</h3>
+    <ul id="briefNonFunctionalRequirements"></ul>
+</div>
+<div class="content-card">
+    <h3>Evidence-Based Requirement Analysis</h3>
+    <div id="briefEvidence"></div>
+</div>
                 <div class="content-card">
                     <h3>Questions for the Client</h3>
                     <ul id="briefQuestions"></ul>
@@ -345,12 +356,34 @@
                     <ul id="missingList"></ul>
                 </div>
             </div>
+                 
+<!-- EVIDENCE-BASED REQUIREMENT ANALYSIS -->
+
+<div class="content-card">
+    <h3>Evidence-Based Requirement Analysis</h3>
+    <p>Review the exact client statements and understand why each requirement was classified.</p>
+    <div id="evidenceList"></div>
+</div>
+
+<div class="content-card">
+    <h3>Functional Requirements</h3>
+    <p>Features and actions the project must perform.</p>
+    <ul id="functionalRequirementsList"></ul>
+</div>
+
+<div class="content-card">
+    <h3>Non-Functional Requirements</h3>
+    <p>Quality attributes and performance expectations of the project.</p>
+    <ul id="nonFunctionalRequirementsList"></ul>
+</div>
 
             <div class="content-card">
                 <h3>Questions for the Client</h3>
                 <ul id="questionsList"></ul>
             </div>
-
+<button class="primary-button" id="submitAnswersBtn">
+    Submit Answers
+</button>
             <button class="primary-button" data-go="project-brief">View Project Brief →</button>
             <button class="text-button" data-go="new-analysis">New Analysis</button>
         </section>
@@ -358,61 +391,107 @@
     </main>
 </div>
 
-<div id="signupModal" class="auth-modal" hidden>
-    <div class="auth-box">
-        <button type="button" id="closeSignup" class="close-auth">&times;</button>
 
-        <h2>Create Account</h2>
-        <p>Join BriefReady today</p>
+<!-- AUTHENTICATION MODALS -->
 
-        <form id="signupForm">
-            <input type="text" id="signupName"
-                placeholder="Full Name" required>
-
-            <input type="email" id="signupEmail"
-                placeholder="Email Address" required>
-
-            <input type="password" id="signupPassword"
-                placeholder="Password" required minlength="6">
-
-            <input type="password" id="confirmPassword"
-                placeholder="Confirm Password" required minlength="6">
-
-            <button type="submit">Sign Up</button>
-            <p id="signupMessage"></p>
-        </form>
-    </div>
-</div>
-
-<!-- Login Modal -->
+<!-- LOGIN MODAL -->
 <div id="loginModal" class="auth-modal" hidden>
     <div class="auth-box">
-        <button type="button" id="closeLogin" class="close-auth">&times;</button>
+        <button id="closeLogin" class="close-auth">&times;</button>
 
-        <h2>Welcome Back!</h2>
-        <p>Login to your BriefReady account</p>
+        <div class="auth-heading">
+            <h2>Welcome back</h2>
+            <p>Sign in to access your BriefReady account</p>
+        </div>
 
         <form id="loginForm">
+            <label for="loginEmail">Email address</label>
             <input
-                type="email"
                 id="loginEmail"
-                placeholder="Email Address"
+                type="email"
+                placeholder="Enter your email address"
                 required
             >
 
+            <label for="loginPassword">Password</label>
             <input
-                type="password"
                 id="loginPassword"
-                placeholder="Password"
+                type="password"
+                placeholder="Enter your password"
                 required
             >
 
-            <button type="submit">Login</button>
-            <p id="loginMessage"></p>
+            <button type="submit">Sign in</button>
+
+
+
+<p id="loginMessage" class="auth-message"></p>
         </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <button type="button" id="showSignup">Create account</button>
+        </p>
     </div>
 </div>
 
+
+<!-- SIGNUP MODAL -->
+<div id="signupModal" class="auth-modal" hidden>
+    <div class="auth-box">
+        <button id="closeSignup" class="close-auth">&times;</button>
+
+        <div class="auth-heading">
+            <h2>Create your account</h2>
+            <p>Start organizing your projects with BriefReady</p>
+        </div>
+
+        <form id="signupForm">
+            <label for="signupName">Full name</label>
+            <input
+                id="signupName"
+                type="text"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="signupEmail">Email address</label>
+            <input
+                id="signupEmail"
+                type="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <label for="signupPassword">Password</label>
+            <input
+                id="signupPassword"
+                type="password"
+                placeholder="Create a password"
+                minlength="6"
+                required
+            >
+
+            <label for="confirmPassword">Confirm password</label>
+            <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Confirm your password"
+                minlength="6"
+                required
+            >
+
+            <button type="submit">Create account</button>
+
+            <p id="signupMessage" class="auth-message"></p>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <button type="button" id="showLogin">Sign in</button>
+        </p>
+    </div>
+</div>
 
 <script type="module" src="script.js"></script>
 </body>
