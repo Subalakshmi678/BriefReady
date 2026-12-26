@@ -889,7 +889,7 @@ document.getElementById("submitAnswersBtn")
         button.textContent = "Submitting...";
 
         try {
-            const response = await fetch("http://127.0.0.1:5000/clarify", {
+            const response = await fetch("https://briefready-backend-4z7v.onrender.com/clarify", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
