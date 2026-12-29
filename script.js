@@ -776,7 +776,7 @@ async function analyzeRequest() {
     status.textContent = "Please wait. Analysing your request...";
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/analyze", {
+        const response = await fetch("https://briefready-hu0t.onrender.com/analyze", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -1172,7 +1172,7 @@ document.getElementById("submitAnswersBtn")
         button.textContent = "Submitting...";
 
         try {
-            const response = await fetch("http://127.0.0.1:5000/clarify", {
+            const response = await fetch("https://briefready-hu0t.onrender.com/clarify", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
